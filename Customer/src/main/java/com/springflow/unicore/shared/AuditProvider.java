@@ -1,0 +1,21 @@
+package com.springflow.unicore.shared;
+
+import org.springframework.data.domain.AuditorAware;
+import org.springframework.stereotype.Component;
+
+import java.util.Optional;
+
+@Component("auditProvider")
+public class AuditProvider implements AuditorAware<Long> {
+
+    @Override
+    public Optional<Long> getCurrentAuditor() {
+//        AuditInfo info = AuditContextHolder.getCurrentAuditInfo();
+//        if (info == null && info.getUserId() == null) {
+//            throw new ApiException(ApiErrorCode.USER_ID_NOT_FOUND);
+//        }
+//        return Optional.of(info.getUserId());
+        return Optional.of(001l);
+    }
+
+}

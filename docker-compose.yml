@@ -1,0 +1,32 @@
+services:
+
+  ## sudo chown -R 999:999 /home/aravinth-r/Application/Backup/test-mariadb ->  to make permission
+
+  # this name can able to use in our Application need to be in docker images and need to be in same network
+  #spring.datasource.url=jdbc:mariadb://mymariadb:3306/dockerCompmariadbDb
+  mymariadb:
+    image: mariadb:lts-ubi10
+    container_name: dockerCompmariadb
+    restart: unless-stopped
+    ports:
+      - "9000:3306"
+    environment:
+      MARIADB_DATABASE: springflow
+      MARIADB_USER: ptest
+      MARIADB_PASSWORD: 12345678
+      MARIADB_ROOT_USER: rootram
+      MARIADB_ROOT_PASSWORD: 12345
+    volumes:
+      - /home/aravinth-r/Application/Backup/test-mariadb:/var/lib/mysql
+    networks:
+      - app_network
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+
+networks:
+  app_network:
+    driver: bridge
