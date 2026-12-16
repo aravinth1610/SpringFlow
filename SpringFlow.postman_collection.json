@@ -1,0 +1,640 @@
+{
+	"info": {
+		"_postman_id": "0b8c89ed-51e8-444e-a385-2663ba744a8c",
+		"name": "SpringFlow",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "22303957"
+	},
+	"item": [
+		{
+			"name": "GetCode",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8085/api/codes",
+					"host": [
+						"localhost"
+					],
+					"port": "8085",
+					"path": [
+						"api",
+						"codes"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetCustomer",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJKb2IgUG9ydGFsIiwic3ViIjoiMSIsIm5hbWUiOiJBZG1pbiIsImVtYWlsIjoiYWRtaW5AZ21haWwuY29tIiwicm9sZXMiOiJBRE1JTiIsImlhdCI6MTc5NzM1OTY5NywiZXhwIjoxNzk3NDQ2MDk3fQ.Jzz2Xj37YpoaKvjDGEBXMJ3WuqgR_-arUeGVAnrLUA0",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/vnd.myapp+json;v=9.0",
+						"type": "text"
+					},
+					{
+						"key": "X-CLIENT-ID",
+						"value": "springflow",
+						"type": "text",
+						"disabled": true
+					},
+					{
+						"key": "X-CLIENT-SECRET",
+						"value": "12345",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"url": {
+					"raw": "localhost:8085/api/customers",
+					"host": [
+						"localhost"
+					],
+					"port": "8085",
+					"path": [
+						"api",
+						"customers"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CodeSave",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"codeName\":\"Kerala\",\n    \"code\":\"KL\"\n\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8085/api/codes",
+					"host": [
+						"localhost"
+					],
+					"port": "8085",
+					"path": [
+						"api",
+						"codes"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SecrityEncpPassword",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8085/security/encpy?password=12345",
+					"host": [
+						"localhost"
+					],
+					"port": "8085",
+					"path": [
+						"security",
+						"encpy"
+					],
+					"query": [
+						{
+							"key": "password",
+							"value": "12345"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Token",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/vnd.myapp+json;v=1.0",
+						"type": "text"
+					},
+					{
+						"key": "X-XSRF-TOKEN",
+						"value": "2fc906ce-566c-4c90-af02-5229ec4df8be",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n   \"username\":\"Admin\",\n    \"password\":\"12345\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8085/security",
+					"host": [
+						"localhost"
+					],
+					"port": "8085",
+					"path": [
+						"security"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SearchCustomer",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJKb2IgUG9ydGFsIiwic3ViIjoiQWRtaW4iLCJuYW1lIjoiQWRtaW4iLCJlbWFpbCI6ImFkbWluQGdtYWlsLmNvbSIsInJvbGVzIjoiQURNSU4iLCJpYXQiOjE3OTUyNTE2MTQsImV4cCI6MTc5NTMzODAxNH0.4ngl2RZokPqR2reg4zv0gObN9k5oVw2TDzS1bhVR5dU",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8085/api/customers/search",
+					"host": [
+						"localhost"
+					],
+					"port": "8085",
+					"path": [
+						"api",
+						"customers",
+						"search"
+					],
+					"query": [
+						{
+							"key": "name",
+							"value": null,
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Customer",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJKb2IgUG9ydGFsIiwic3ViIjoiMSIsIm5hbWUiOiJBZG1pbiIsImVtYWlsIjoiYWRtaW5AZ21haWwuY29tIiwicm9sZXMiOiJBRE1JTiIsImlhdCI6MTc5NzQzNzk0NCwiZXhwIjoxNzk3NTI0MzQ0fQ.VHgnQDP-O_vZEauyLsklIkhGf6BbVY4Q3azsEPQaxlQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/vnd.myapp+json;v=1.0",
+						"type": "text"
+					},
+					{
+						"key": "X-XSRF-TOKEN",
+						"value": "b1698037-098b-401a-8df0-e08daa62bc3f",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n \"name\": \"Aravinth\",\n  \"email\": \"aravinth@gmail.com\",\n  \"mobile\": \"9876543210\",\n  \"addresses\": [\n    {\n      \"addressLine1\": \"Anna Nagar\",\n      \"addressLine2\": \"Near Bus Stand\",\n      \"city\": \"Chennai\",\n      \"state\": \"Tamil Nadu\",\n      \"country\": \"India\",\n      \"pincode\": \"600040\"\n    }\n  ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8085/api/customers",
+					"host": [
+						"localhost"
+					],
+					"port": "8085",
+					"path": [
+						"api",
+						"customers"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "csrf-token",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8085/security/csrf-token",
+					"host": [
+						"localhost"
+					],
+					"port": "8085",
+					"path": [
+						"security",
+						"csrf-token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add permission",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJKb2IgUG9ydGFsIiwic3ViIjoiMSIsIm5hbWUiOiJBZG1pbiIsImVtYWlsIjoiYWRtaW5AZ21haWwuY29tIiwicm9sZXMiOiJBRE1JTiIsImlhdCI6MTc5NzQzNzk0NCwiZXhwIjoxNzk3NTI0MzQ0fQ.VHgnQDP-O_vZEauyLsklIkhGf6BbVY4Q3azsEPQaxlQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/vnd.myapp+json;v=1.0",
+						"type": "text"
+					},
+					{
+						"key": "X-XSRF-TOKEN",
+						"value": "3f528f21-9d04-4602-ba4b-9f9474d929a8",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"module\": \"SECURITY\",\n    \"apiEndpoint\": \"/api/security/permissions/roles\",\n    \"permissions\": [\n        \"GET\"\n        // \"POST\",\n        // \"PUT\",\n        // \"DELETE\"\n    ],\n    \"roleIds\": [\n        1,\n        2\n    ],\n    \"active\": true\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8085/api/security/permissions",
+					"host": [
+						"localhost"
+					],
+					"port": "8085",
+					"path": [
+						"api",
+						"security",
+						"permissions"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update permission",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJKb2IgUG9ydGFsIiwic3ViIjoiMSIsIm5hbWUiOiJBZG1pbiIsImVtYWlsIjoiYWRtaW5AZ21haWwuY29tIiwicm9sZXMiOiJBRE1JTiIsImlhdCI6MTc5NzQzNzk0NCwiZXhwIjoxNzk3NTI0MzQ0fQ.VHgnQDP-O_vZEauyLsklIkhGf6BbVY4Q3azsEPQaxlQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/vnd.myapp+json;v=1.0",
+						"type": "text"
+					},
+					{
+						"key": "X-XSRF-TOKEN",
+						"value": "b1698037-098b-401a-8df0-e08daa62bc3f",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"module\": \"CUSTOMER\",\n    \"apiEndpoint\": \"/api/customers/**\",\n    \"permissions\": [\n        \"GET\",\n        \"POST\",\n        \"PUT\",\n        \"DELETE\"\n    ],\n    \"roleIds\": [\n        1,\n        2\n    ],\n    \"active\": true\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8085//api/security/permissions/{id}",
+					"host": [
+						"localhost"
+					],
+					"port": "8085",
+					"path": [
+						"",
+						"api",
+						"security",
+						"permissions",
+						"{id}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get all Permission",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJKb2IgUG9ydGFsIiwic3ViIjoiMSIsIm5hbWUiOiJBZG1pbiIsImVtYWlsIjoiYWRtaW5AZ21haWwuY29tIiwicm9sZXMiOiJBRE1JTiIsImlhdCI6MTc5NzQzNzk0NCwiZXhwIjoxNzk3NTI0MzQ0fQ.VHgnQDP-O_vZEauyLsklIkhGf6BbVY4Q3azsEPQaxlQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/vnd.myapp+json;v=1.0",
+						"type": "text"
+					},
+					{
+						"key": "X-XSRF-TOKEN",
+						"value": "b1698037-098b-401a-8df0-e08daa62bc3f",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "localhost:8085//api/security/permissions",
+					"host": [
+						"localhost"
+					],
+					"port": "8085",
+					"path": [
+						"",
+						"api",
+						"security",
+						"permissions"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get active Permission",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJKb2IgUG9ydGFsIiwic3ViIjoiMSIsIm5hbWUiOiJBZG1pbiIsImVtYWlsIjoiYWRtaW5AZ21haWwuY29tIiwicm9sZXMiOiJBRE1JTiIsImlhdCI6MTc5NzQzNzk0NCwiZXhwIjoxNzk3NTI0MzQ0fQ.VHgnQDP-O_vZEauyLsklIkhGf6BbVY4Q3azsEPQaxlQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/vnd.myapp+json;v=1.0",
+						"type": "text"
+					},
+					{
+						"key": "X-XSRF-TOKEN",
+						"value": "b1698037-098b-401a-8df0-e08daa62bc3f",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n \"name\": \"Aravinth\",\n  \"email\": \"aravinth@gmail.com\",\n  \"mobile\": \"9876543210\",\n  \"addresses\": [\n    {\n      \"addressLine1\": \"Anna Nagar\",\n      \"addressLine2\": \"Near Bus Stand\",\n      \"city\": \"Chennai\",\n      \"state\": \"Tamil Nadu\",\n      \"country\": \"India\",\n      \"pincode\": \"600040\"\n    }\n  ]\n}"
+				},
+				"url": {
+					"raw": "localhost:8085/api/security/permissions/active",
+					"host": [
+						"localhost"
+					],
+					"port": "8085",
+					"path": [
+						"api",
+						"security",
+						"permissions",
+						"active"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get by ID Permission",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJKb2IgUG9ydGFsIiwic3ViIjoiMSIsIm5hbWUiOiJBZG1pbiIsImVtYWlsIjoiYWRtaW5AZ21haWwuY29tIiwicm9sZXMiOiJBRE1JTiIsImlhdCI6MTc5NzQzNzk0NCwiZXhwIjoxNzk3NTI0MzQ0fQ.VHgnQDP-O_vZEauyLsklIkhGf6BbVY4Q3azsEPQaxlQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/vnd.myapp+json;v=1.0",
+						"type": "text"
+					},
+					{
+						"key": "X-XSRF-TOKEN",
+						"value": "b1698037-098b-401a-8df0-e08daa62bc3f",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"module\": \"CUSTOMER\",\n    \"apiEndpoint\": \"/api/customers/**\",\n    \"permissions\": [\n        \"GET\",\n        \"POST\",\n        \"PUT\",\n        \"DELETE\"\n    ],\n    \"roleIds\": [\n        1,\n        2\n    ],\n    \"active\": true\n}"
+				},
+				"url": {
+					"raw": "localhost:8085/api/security/permissions/{id}",
+					"host": [
+						"localhost"
+					],
+					"port": "8085",
+					"path": [
+						"api",
+						"security",
+						"permissions",
+						"{id}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get by module",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJKb2IgUG9ydGFsIiwic3ViIjoiMSIsIm5hbWUiOiJBZG1pbiIsImVtYWlsIjoiYWRtaW5AZ21haWwuY29tIiwicm9sZXMiOiJBRE1JTiIsImlhdCI6MTc5NzQzNzk0NCwiZXhwIjoxNzk3NTI0MzQ0fQ.VHgnQDP-O_vZEauyLsklIkhGf6BbVY4Q3azsEPQaxlQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/vnd.myapp+json;v=1.0",
+						"type": "text"
+					},
+					{
+						"key": "X-XSRF-TOKEN",
+						"value": "b1698037-098b-401a-8df0-e08daa62bc3f",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n \"name\": \"Aravinth\",\n  \"email\": \"aravinth@gmail.com\",\n  \"mobile\": \"9876543210\",\n  \"addresses\": [\n    {\n      \"addressLine1\": \"Anna Nagar\",\n      \"addressLine2\": \"Near Bus Stand\",\n      \"city\": \"Chennai\",\n      \"state\": \"Tamil Nadu\",\n      \"country\": \"India\",\n      \"pincode\": \"600040\"\n    }\n  ]\n}"
+				},
+				"url": {
+					"raw": "localhost:8085/api/security/permissions/module/{module}",
+					"host": [
+						"localhost"
+					],
+					"port": "8085",
+					"path": [
+						"api",
+						"security",
+						"permissions",
+						"module",
+						"{module}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PermissionStatusActive",
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"url": {
+					"raw": "localhost:8085/api/security/permissions/{id}/status?active=false",
+					"host": [
+						"localhost"
+					],
+					"port": "8085",
+					"path": [
+						"api",
+						"security",
+						"permissions",
+						"{id}",
+						"status"
+					],
+					"query": [
+						{
+							"key": "active",
+							"value": "false"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get available roles",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJKb2IgUG9ydGFsIiwic3ViIjoiMSIsIm5hbWUiOiJBZG1pbiIsImVtYWlsIjoiYWRtaW5AZ21haWwuY29tIiwicm9sZXMiOiJBRE1JTiIsImlhdCI6MTc5NzQzNzk0NCwiZXhwIjoxNzk3NTI0MzQ0fQ.VHgnQDP-O_vZEauyLsklIkhGf6BbVY4Q3azsEPQaxlQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/vnd.myapp+json;v=1.0",
+						"type": "text"
+					},
+					{
+						"key": "X-XSRF-TOKEN",
+						"value": "b1698037-098b-401a-8df0-e08daa62bc3f",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "localhost:8085/api/security/permissions/roles",
+					"host": [
+						"localhost"
+					],
+					"port": "8085",
+					"path": [
+						"api",
+						"security",
+						"permissions",
+						"roles"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

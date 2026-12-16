@@ -1,0 +1,10 @@
+ INSERT INTO springflow.address (address_line1,address_line2,city,pincode,customer_id,state_id,country_id,created_by,created_date,deleteflag,ipaddress,last_modified_by,last_modified_date,org_id,useripaddress) VALUES
+	 ('Anna Nagar','Near Bus Stand','Chennai','600040',1,3,1,0,'0000-00-00 00:00:00.000000',NULL,NULL,NULL,NULL,NULL,NULL),
+	 ('RS Puram','Near Main Road','Coimbatore','641002',1,3,1,0,'0000-00-00 00:00:00.000000',NULL,NULL,NULL,NULL,NULL,NULL),
+	 ('Kochi Main Road','Near Metro','Kochi','682001',2,4,1,0,'0000-00-00 00:00:00.000000',NULL,NULL,NULL,NULL,NULL,NULL),
+	 ('Los Angeles Street','Downtown','Los Angeles','90001',2,7,2,0,'0000-00-00 00:00:00.000000',NULL,NULL,NULL,NULL,NULL,NULL),
+	 ('Anna Nagar','Near Bus Stand','Chennai','600040',3,3,1,1,'2026-11-03 10:50:18.939823',0,'0:0:0:0:0:0:0:1',NULL,NULL,NULL,'0:0:0:0:0:0:0:1'),
+	 ('RS Puram','Near Main Road','Coimbatore','641002',3,3,1,1,'2026-11-03 10:50:18.942416',0,'0:0:0:0:0:0:0:1',NULL,NULL,NULL,'0:0:0:0:0:0:0:1'),
+	 ('Anna Nagar','Near Bus Stand','Chennai','600040',4,3,1,1,'2026-11-21 15:29:22.434170',0,'0:0:0:0:0:0:0:1',NULL,NULL,NULL,'0:0:0:0:0:0:0:1'),
+	 ('Anna Nagar','Near Bus Stand','Chennai','600040',5,3,1,1,'2026-12-16 21:59:34.655864',0,'0:0:0:0:0:0:0:1',NULL,NULL,NULL,'0:0:0:0:0:0:0:1'),
+	 ('Anna Nagar','Near Bus Stand','Chennai','600040',6,3,1,1,'2026-12-16 22:12:26.647416',0,'0:0:0:0:0:0:0:1',NULL,NULL,NULL,'0:0:0:0:0:0:0:1');
