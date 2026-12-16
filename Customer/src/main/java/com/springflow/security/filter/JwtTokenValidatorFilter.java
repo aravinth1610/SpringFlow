@@ -95,7 +95,8 @@ public class JwtTokenValidatorFilter extends OncePerRequestFilter {
             );
             System.out.println("authorities: "+ authorities);
             // 7. Create authenticated user
-            UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(username, null, authorities);
+            UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(user, null, authorities);
+//            UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(username, null, authorities);
 
             authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 

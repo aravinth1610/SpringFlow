@@ -1,6 +1,9 @@
 package com.springflow.unicore.shared;
 
+import com.springflow.security.entity.User;
 import org.springframework.data.domain.AuditorAware;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 
 import java.util.Optional;
@@ -10,12 +13,20 @@ public class AuditProvider implements AuditorAware<Long> {
 
     @Override
     public Optional<Long> getCurrentAuditor() {
-//        AuditInfo info = AuditContextHolder.getCurrentAuditInfo();
-//        if (info == null && info.getUserId() == null) {
-//            throw new ApiException(ApiErrorCode.USER_ID_NOT_FOUND);
-//        }
-//        return Optional.of(info.getUserId());
-        return Optional.of(001l);
-    }
 
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
+        if (authentication == null || !authentication.isAuthenticated() || "anonymousUser".equals(authentication.getPrincipal())) {
+
+            return Optional.empty();
+        }
+
+        Object principal = authentication.getPrincipal();
+
+        if (principal instanceof User user) {
+            return Optional.of(user.getId());
+        }
+
+        return Optional.empty();
+    }
 }
