@@ -16,7 +16,7 @@ public class AuditProvider implements AuditorAware<Long> {
 //            throw new ApiException(ApiErrorCode.USER_ID_NOT_FOUND);
 //        }
 //        return Optional.of(info.getUserId());
-        return Optional.of(ApplicationUtil.getLoggedInUser());
+        return Optional.of(Long.valueOf(ApplicationUtil.getLoggedInUser()));
     }
 
 }

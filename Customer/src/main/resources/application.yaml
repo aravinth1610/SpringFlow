@@ -34,3 +34,34 @@ spring:
         - classpath:scripts/mariadb/V001/security/apiclient/*.sql
 server:
   port: 8085
+
+management:
+  endpoint:
+    health:
+      show-details: always   # Based on authetion we can show the autuator
+    configprops:
+      show-values: always
+    env:
+      show-values: always
+  server:
+    port: 9090
+  endpoints:
+    web:
+      base-path: /springflow/actuator
+      exposure:
+        include: '*'
+#        exclude: beans  # If you don't want to show in actuator we can mention here
+
+
+  info:
+    env:
+      enabled: true
+info:
+  app:
+    name: ${spring.application.name}
+    description: Backend Project for Job Portal backend application
+    version: 1.0.0
+    contact:
+      email: support@jobportal.com
+  developer:
+    name: Springflow

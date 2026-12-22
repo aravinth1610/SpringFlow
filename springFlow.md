@@ -70,6 +70,10 @@ json - formate of data
 12) Dynamic Authetication and Authorization
 13) POSTMAN Script for All API's
 14) DB Script is Added
+15)  caffiene Cacheable (in SecurityController) and in Role
+16) Reddis and  Cacheable --> Pending
+17) Logback based on env
+18) Actuator
 Pic:  
 ![Multiple OAuth](./authenticationflow.png)
 

@@ -37,7 +37,8 @@ public class PathConfig {
                 "/security",
                 "/security/csrf-token",
                 "/security/encpy",
-                "/security/register"
+                "/security/register",
+                "/springflow/actuator/**"
         };
     }
 }
