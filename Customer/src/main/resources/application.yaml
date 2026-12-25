@@ -2,66 +2,121 @@
 spring:
   application:
     name: Customer
+
   datasource:
-    driver-class-name: org.mariadb.jdbc.Driver
-    username: ptest
     url: jdbc:mariadb://localhost:9000/springflow
+    username: ptest
     password: '12345678'
+    driver-class-name: org.mariadb.jdbc.Driver
 
   jpa:
     open-in-view: false
+    hibernate:
+      ddl-auto: none
+    show-sql: true
     properties:
       hibernate:
         query:
           fail_on_pagination_over_collection_fetch: true
-          plan_cache_max_size: 4096
-          in_clause_parameter_padding: true
-        connection:
-          provider_disables_autocommit: true
+        plan_cache_max_size: 4096
+        query.in_clause_parameter_padding: true
+        connection.provider_disables_autocommit: true
         order_inserts: true
-        generate_statistics: true
         order_updates: true
-        format_sql: false
+        generate_statistics: true
 
-    hibernate:
-      ddl-auto: none
-
-    show-sql: true
   sql:
     init:
-      mode: never    # Init mode to run SQL Scripts,  always (run the script in resource folder), never (don't run the script in resource folder)
-      schema-locations:
-        - classpath:scripts/mariadb/V001/security/apiclient/*.sql
+      mode: never     # Init mode to run SQL Scripts,  always (run the script in resource folder), never (don't run the script in resource folder)
+      # always: Run SQL initialization scripts
+      # never: Disable SQL initialization
+      schema-locations: classpath:scripts/mariadb/V001/security/apiclient/*.sql
+
 server:
   port: 8085
 
 management:
-  endpoint:
-    health:
-      show-details: always   # Based on authetion we can show the autuator
-    configprops:
-      show-values: always
-    env:
-      show-values: always
   server:
     port: 9090
+
   endpoints:
     web:
       base-path: /springflow/actuator
       exposure:
-        include: '*'
-#        exclude: beans  # If you don't want to show in actuator we can mention here
+        include: "*"
+        # exclude:
+        #   - beans   # If you don't want to show in actuator we can mention here
 
+  endpoint:
+    health:
+      show-details: always
+    configprops:
+      show-values: always
+    env:
+      show-values: always
 
+  # Actuator application information
   info:
     env:
       enabled: true
-info:
+
+  # Custom application metadata
   app:
     name: ${spring.application.name}
-    description: Backend Project for Job Portal backend application
+    description: >
+      RESTful Backend Application for Job Portal Management,
+      providing secure APIs for User Registration, Authentication,
+      Authorization, Role-Based Access Control, User Management,
+      Job Posting, Job Searching, Job Applications,
+      Application Tracking, and Administrative Operations.
     version: 1.0.0
+    application-type: REST API
+    architecture: Microservices-Ready Monolithic Architecture
+    framework: Spring Boot 4.1.2
+    java-version: 21
+    database: MariaDB
+    api-documentation: Swagger / OpenAPI
     contact:
+      name: SpringFlow Support Team
       email: support@jobportal.com
+      website: https://springflow.com
+
+  # Developer information
   developer:
-    name: Springflow
+    name: SpringFlow
+    team: Backend Development Team
+    responsibility: Backend API Development and Maintenance
+
+  # OpenTelemetry resource information
+  opentelemetry:
+    enabled: true
+    resource-attributes:
+      service.name: Customer
+      service.namespace: SpringFlow
+      service.version: 1.0.0
+      deployment.environment: local
+
+    # Distributed tracing export
+    tracing:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/traces
+
+    # OpenTelemetry logging export
+    logging:
+      export:
+        otlp:
+          endpoint: http://localhost:4318/v1/logs
+        schedule-delay: 1s
+
+  # OpenTelemetry metrics export
+  otlp:
+    metrics:
+      export:
+        url: http://localhost:4318/v1/metrics
+        step: 10s
+
+  # Distributed tracing sampling
+  tracing:
+    sampling:
+      probability: 1.0   # This is for 100% data to tracing 0.0 to 1.0

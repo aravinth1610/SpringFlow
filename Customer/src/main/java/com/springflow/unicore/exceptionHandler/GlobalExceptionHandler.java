@@ -1,7 +1,9 @@
 package com.springflow.unicore.exceptionHandler;
 
-import com.springflow.unicore.exceptionHandler.customeException.APIException;
 import com.springflow.customers.payload.dto.ErrorResponse;
+import com.springflow.unicore.exceptionHandler.customeException.APIException;
+import io.micrometer.tracing.TraceContext;
+import io.micrometer.tracing.Tracer;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -26,14 +28,25 @@ import java.util.stream.Collectors;
 public class GlobalExceptionHandler {
 
     private final HttpServletRequest httpRequest;
+    private final Tracer tracer;
 
     private ResponseEntity<ErrorResponse> buildErrorResponse(String schemaPath, HttpStatus status, String errorMessage, Map<String, ?> validationErrors) {
-        ErrorResponse errorResponse = new ErrorResponse(schemaPath, status.value(), errorMessage, validationErrors);
+        TraceContext context = tracer.currentTraceContext().context();
+        String traceId = "";
+        if (context != null) {
+            traceId = context.traceId();
+        }
+        ErrorResponse errorResponse = new ErrorResponse(schemaPath, status.value(), errorMessage, traceId, validationErrors);
         return new ResponseEntity<>(errorResponse, status);
     }
 
     private ResponseEntity<ErrorResponse> buildErrorResponse(String schemaPath, HttpStatus status, String errorMessage) {
-        ErrorResponse errorResponse = new ErrorResponse(schemaPath, status.value(), errorMessage);
+        TraceContext context = tracer.currentTraceContext().context();
+        String traceId = "";
+        if (context != null) {
+            traceId = context.traceId();
+        }
+        ErrorResponse errorResponse = new ErrorResponse(schemaPath, status.value(), errorMessage, traceId);
         return new ResponseEntity<>(errorResponse, status);
     }
 
